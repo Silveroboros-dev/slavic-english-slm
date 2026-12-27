@@ -1,0 +1,95 @@
+{
+  "scope": "Selected fields from historical run records. No model weights or data examples.",
+  "NLLB_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "NLLB": {
+    "R1": {
+      "start": "fresh",
+      "rank": 8,
+      "updates": 9375,
+      "adapter_sha256": "42f35056c2ac35bc6e8e5e442ce3e5c62a80731957b852eaf1b009657d024b38",
+      "final_tensor_fingerprint": "a8545b36671e828829c826b092078e44e79e0d3188b77ee0e41ff32dbe47490d"
+    },
+    "R2_official_replay": {
+      "start": "R1",
+      "rank": 8,
+      "updates": 192,
+      "initial_tensor_fingerprint": "a8545b36671e828829c826b092078e44e79e0d3188b77ee0e41ff32dbe47490d",
+      "adapter_sha256": "077df24e36e4d0b38e8642d77507b541e4fc3ed93ff1f5d3274961cd8b4b0a4a"
+    },
+    "R2_mixed": {
+      "start": "R1",
+      "rank": 8,
+      "updates": 192,
+      "initial_tensor_fingerprint": "a8545b36671e828829c826b092078e44e79e0d3188b77ee0e41ff32dbe47490d",
+      "adapter_sha256": "10ecd4d1bf1cb78841517766ad4ea40363e7d868e714fc0acd49632d242a7785"
+    },
+    "R3": {
+      "start": "fresh",
+      "rank": 16,
+      "updates": 450,
+      "initial_tensor_fingerprint": "f77aa2fbfd755e7e21a351ddcba79a5cc2e68d9d4f0ae3777a71413fd596b753",
+      "final_tensor_fingerprint": "5c788d5e8d7a49066c0c77dac873d631b68cae374acb761d1278640f8e7085ab",
+      "adapter_sha256": "8f4c2714b4c2a2a9e74f794def2e37db2a2f88b89276ea3fb4c80396abce7e0f"
+    },
+    "R4_digits": {
+      "start": "fresh",
+      "rank": 16,
+      "updates": 450,
+      "initial_tensor_fingerprint": "f77aa2fbfd755e7e21a351ddcba79a5cc2e68d9d4f0ae3777a71413fd596b753",
+      "final_tensor_fingerprint": "3baa9a5ce38371280c2c661f1453832fef2b8552bf90785af35c06a412a32b8c",
+      "adapter_sha256": "529053d6b875e72483d64dab8b3d8b0e37a7900ebf4683a4e860966f7493b4c0"
+    },
+    "R4_words": {
+      "start": "fresh",
+      "rank": 16,
+      "updates": 450,
+      "initial_tensor_fingerprint": "f77aa2fbfd755e7e21a351ddcba79a5cc2e68d9d4f0ae3777a71413fd596b753",
+      "final_tensor_fingerprint": "6ff7dd6d0f12a636332b01a71e7d14c9956d1caecaafc566cb88ea367c788f22",
+      "adapter_sha256": "d77858518a04e4b591a886caad682a5ae6fe44358fb5e3a83bb4d3a0135c1844"
+    }
+  },
+  "R4_result_zip_sha256": "a611d888d5d45ebe9a8c220a5c086d5a59a36ac94901ca281069fc5dd7f2c7e2",
+  "Gemma_300k": {
+    "global_step": 9376,
+    "examples_seen": 300000,
+    "protocol_sha256": "bfd6c65ef70a63f4cb5f5b29b673ad2a02a769cb77519ed8b07554bda24c1d23",
+    "adapter_sha256": "bc46fa88fb32ee171ac6cadd74976fb8a5dc1a7a1e5e20bb29c71d7344b759ef",
+    "reload_validation_loss": 0.9503143576758897
+  },
+  "notebooks": {
+    "nllb-r4-t4.ipynb": {
+      "kind": "offline teaching walkthrough from saved results",
+      "original_sha256": "0931096781d086a98370d127105c5030e9d14a6648e2c4e8ecb35b35ba35f2bc",
+      "reading_copy_sha256": "35c4ecc6e3444b458131798524e770c1a0ee9240105062d0793e62f6b12cad93",
+      "original_code_cells": []
+    },
+    "gemma-300k-l4.ipynb": {
+      "kind": "annotated Colab capture with edited setup",
+      "original_sha256": "86a1605785b695a04d7589d46eb4a20e6957793f80f7515e3f4574bff9540f1b",
+      "reading_copy_sha256": "3008d72a5d2b7df6e5503aa8420b025b8c2f8d6afc728b5bdde1d5797ef1a6be",
+      "original_code_cells": [
+        {
+          "cell": 5,
+          "source_sha256": "19d08e9099796a3beb5734f1a4e6d84715bac2d8961eb9b679f168c0237cb14d"
+        },
+        {
+          "cell": 9,
+          "source_sha256": "dc6db8faaef0c8929ae44f633fb926e436ef097f23c839500f503b585f8b8cda"
+        },
+        {
+          "cell": 11,
+          "source_sha256": "fa2cd376d907b723468e88e857abafd66bef7ae315636d8f8166f1b12956d4a4"
+        },
+        {
+          "cell": 13,
+          "source_sha256": "586baeb4aab62990545ca2783d7d2e59e78eeb0a632400202442e3429daae907"
+        },
+        {
+          "cell": 20,
+          "source_sha256": "60fee9dbaaeedebbf479bfc33fb57a62927baf4654f4689504af351a0839b203",
+          "split": "Code lines 1-39 plus Markdown block gpu-cleanup lines 40-42."
+        }
+      ]
+    }
+  }
+}

@@ -12,7 +12,7 @@ After four rounds of LoRA experiments, I tested the final **NLLB + R4 digits** a
 
 [![From LoRA Fine-Tuning to a Neuro-Symbolic Clock Pipeline. Percentage of scenarios with both times correct: NLLB + R4 digits 91.7%, Gemma 75.0%, base NLLB 33.3% and OPUS-MT 4.2%.](docs/norm64-accuracy-columns.png)](https://silveroboros-dev.github.io/slavic-english-slm/)
 
-**[Interactive dashboard](https://silveroboros-dev.github.io/slavic-english-slm/)** · Choose a language, compare the four models, or open the [INT8 comparison on a Colab CPU](https://silveroboros-dev.github.io/slavic-english-slm/#cpu-int8). For offline use, download the [standalone HTML file](https://github.com/Silveroboros-dev/slavic-english-slm/raw/refs/heads/main/docs/index.html) and open it in a browser. [Key research findings](#key-research-findings) · [Benchmark summary](#benchmark-summary) · [Compute, tokens and workflow](#compute-tokens-and-workflow) · [Repository structure](#repository-structure)
+**[Interactive dashboard](https://silveroboros-dev.github.io/slavic-english-slm/)** · Choose a language, compare the four models, or open the [INT8 comparison on a Colab CPU](https://silveroboros-dev.github.io/slavic-english-slm/#cpu-int8). For offline use, download the [standalone HTML file](https://github.com/Silveroboros-dev/slavic-english-slm/raw/refs/heads/main/docs/index.html) and open it in a browser. [Training notebooks](#how-i-trained-the-adapters) · [Key research findings](#key-research-findings) · [Benchmark summary](#benchmark-summary) · [Compute, tokens and workflow](#compute-tokens-and-workflow) · [Repository structure](#repository-structure)
 
 ## Key research findings
 
@@ -20,6 +20,13 @@ After four rounds of LoRA experiments, I tested the final **NLLB + R4 digits** a
 - **The checker caught a thirteen-hour error.** R4 moved filming nocturnal animals from 00:30 to 1:30 p.m. Gemma gave the correct 00:30. Across all 64 normalized R4 outputs, a separate numeric check flagged both wrong times and accepted all 62 correct ones. It also accepted Gemma’s “around 9:30 PM” for a subtitle test scheduled at exactly 21:30. [Checker audit and translations](docs/norm64.md#what-the-numeric-check-caught)
 - **Training gains depended on the domain.** After 300,000 official pairs, Gemma’s Croatian official-test COMET rose from 0.7792 to 0.8653. On 18 everyday Croatian messages, the confidence interval for the smaller gain included zero. Everyday COMET fell for Polish, Russian and Ukrainian. [Results by language](#what-changed-after-training)
 - **On the same Colab CPU, R4 preserved more clock pairs with less memory.** With both models in INT8, NLLB + R4 digits passed 22/24 Polish, Croatian and Russian pairs and 8/8 Ukrainian pairs. Gemma 3 1B-IT passed 19/24 and 7/8. Median latency was 2.59 vs. 3.96 s per message, peak RAM was 1.47 vs. 2.55 GiB, and the packages occupied 665.7 vs. 1,047.9 MB. [CPU benchmark](https://silveroboros-dev.github.io/slavic-english-slm/#cpu-int8)
+
+## How I trained the adapters
+
+- **[NLLB R4 · Colab Tesla T4](training/runs/nllb-r4-t4.ipynb)** — Follow a bridge inspection scheduled for 01:30 or 02:30 through two LoRA runs. Three short Python cells check the training budget, reconstruct a logged loss and score the translations offline.
+- **[Gemma 3 1B-IT · Colab NVIDIA L4](training/runs/gemma-300k-l4.ipynb)** — Trace the Kaggle checkpoint, English-only loss and all three training milestones across 300,000 pairs. This annotated record keeps the original training loop and saved logs. Private setup has been removed.
+
+[Which weights carried forward?](training/runs/README.md#which-weights-carried-forward) Only R2 continued the R1 adapter. R3 and the two R4 runs each started with identical fresh LoRA parameters on the same frozen NLLB base. The R4 comparison changed the English time format in 108 training rows.
 
 ## Run the notebooks
 
@@ -158,7 +165,7 @@ The project began as a capstone for Google DeepMind’s AI Research Foundations 
 | --- | --- |
 | Project proposal and clock experiment | [Research proposal](docs/research-proposal.md) · [Norm64 methods and limitations](docs/norm64.md) |
 | Data preparation and reviewed A/B examples | [Pilot builder](pipeline/build_pilot.py) · [Split verifier](pipeline/verify_pilot.py) · [B01 contrasts](data/b01_contrasts.jsonl) |
-| Notebooks and training | [Eight Colab notebooks](#run-the-notebooks) · [NLLB training guide](training/README.md) |
+| Notebooks and training | [Two training records](training/runs/) · [Eight runnable Colab notebooks](#run-the-notebooks) · [NLLB training guide](training/README.md) |
 | R4 training | [LoRA trainer](training/train_r4.py) · [Loss histories for both 450-update runs](results/r4_training_archive.json) |
 | INT8 on a Colab CPU | [Model conversion](training/prepare_norm64_int8.py) · [Benchmark runner](pipeline/bench_norm64_cpu.py) · [Timings and scores (JSON)](results/norm64_cpu_int8.json) |
 | Recorded translations and metrics | [Norm64 cases](results/norm64_cases.jsonl) · [Run settings](results/norm64_run.json) · [Corpus metrics](results/norm64_text_metrics.csv) |
